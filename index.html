@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free 1-Click Shaadi Bio-Data & Resume PDF Maker</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { margin: 0; background: #f3f4f6; color: #1f2937; padding: 14px; }
+    .container { max-width: 820px; margin: 0 auto; }
+
+    h1 { text-align: center; font-size: 21px; margin: 6px 0 14px; color: #111827; }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .tab-btn {
+      flex: 1; padding: 12px; border: none; border-radius: 8px;
+      font-size: 15px; font-weight: 700; cursor: pointer;
+      background: #e5e7eb; color: #374151;
+    }
+    .tab-btn.active-bio { background: #b91c1c; color: #fff; }
+    .tab-btn.active-res { background: #1d4ed8; color: #fff; }
+
+    .card {
+      background: #fff; padding: 16px; border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 18px;
+    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .col { flex: 1; min-width: 140px; }
+
+    label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 4px; color: #374151; }
+    input, textarea, select {
+      width: 100%; padding: 10px; border: 1px solid #d1d5db;
+      border-radius: 6px; font-size: 14px; background: #fff;
+    }
+    textarea { resize: vertical; min-height: 65px; }
+
+    .smart-box {
+      background: #eff6ff; border: 1px solid #bfdbfe;
+      padding: 10px; border-radius: 8px; margin-bottom: 10px;
+    }
+    .smart-box label { margin-top: 0; color: #1e40af; }
+
+    .btn-download {
+      width: 100%; padding: 14px; margin-top: 14px; border: none;
+      border-radius: 8px; background: #16a34a; color: #fff;
+      font-size: 16px; font-weight: 700; cursor: pointer;
+    }
+
+    .preview-label {
+      text-align: center; font-size: 13px; font-weight: 700;
+      color: #6b7280; margin-bottom: 8px; text-transform: uppercase;
+    }
+
+    #pdf-wrapper {
+      background: #fff; padding: 16px; border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    /* Shaadi Bio-Data Themes */
+    .biodata-box { padding: 20px; border-radius: 6px; border: 5px double #b91c1c; background: #fffdf9; }
+    .theme-maroon { border-color: #b91c1c; background: #fffdf9; }
+    .theme-maroon .accent { color: #b91c1c; border-color: #fca5a5; }
+
+    .theme-gold { border-color: #b45309; background: #fffbeb; }
+    .theme-gold .accent { color: #92400e; border-color: #fcd34d; }
+
+    .theme-royal { border-color: #1e3a8a; background: #f8fafc; }
+    .theme-royal .accent { color: #1e3a8a; border-color: #93c5fd; }
+
+    .ganesh-header { text-align: center; font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+    .doc-title {
+      text-align: center; font-size: 22px; font-weight: 800;
+      margin: 0 0 14px; letter-spacing: 1px;
+      border-bottom: 2px solid; padding-bottom: 6px;
+    }
+    .top-flex { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+    .profile-pic {
+      width: 96px; height: 118px; object-fit: cover;
+      border: 2px solid #9ca3af; border-radius: 6px; display: none;
+    }
+    .info-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+    .info-table td { padding: 6px 4px; font-size: 14px; vertical-align: top; }
+    .info-table td:first-child { font-weight: 700; width: 40%; color: #374151; }
+    .section-head {
+      margin-top: 14px; font-size: 15px; font-weight: 700;
+      border-bottom: 1px solid; padding-bottom: 3px;
+    }
+
+    /* Resume Design */
+    .resume-box { padding: 12px; }
+    .resume-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 3px solid #1d4ed8; padding-bottom: 12px; margin-bottom: 14px;
+    }
+    .resume-name { font-size: 24px; font-weight: 800; color: #1e3a8a; margin: 0; }
+    .resume-contact { font-size: 13px; color: #4b5563; margin-top: 4px; }
+    .resume-sec {
+      font-size: 15px; font-weight: 700; color: #1d4ed8;
+      text-transform: uppercase; margin: 14px 0 6px;
+      border-bottom: 1px solid #bfdbfe; padding-bottom: 2px;
+    }
+    .resume-text { font-size: 14px; line-height: 1.5; white-space: pre-line; margin: 0; }
+
+    .guide-box {
+      margin-top: 22px; background: #fff; padding: 16px;
+      border-radius: 10px; font-size: 13px; line-height: 1.6; color: #4b5563;
+    }
+    .guide-box h3 { margin: 0 0 8px; color: #111827; font-size: 16px; }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>1-Click Bio-Data & Resume PDF Maker</h1>
+
+    <div class="tabs">
+      <button id="btnBio" class="tab-btn active-bio" onclick="switchMode('bio')">Shaadi Bio-Data</button>
+      <button id="btnRes" class="tab-btn" onclick="switchMode('res')">Job Resume</button>
+    </div>
+
+    <div class="card">
+      <label>Upload Photo (Optional)</label>
+      <input type="file" accept="image/*" onchange="loadPhoto(event)" />
+
+      <!-- SHAADI BIO-DATA FORM -->
+      <div id="form-bio">
+        <div class="row">
+          <div class="col">
+            <label>Language / भाषा</label>
+            <select id="bioLang" onchange="changeBioLang()">
+              <option value="en">English</option>
+              <option value="hi">हिंदी (Hindi)</option>
+            </select>
+          </div>
+          <div class="col">
+            <label>Border Theme</label>
+            <select id="bioTheme" onchange="changeTheme()">
+              <option value="theme-maroon">Classic Maroon</option>
+              <option value="theme-gold">Royal Gold</option>
+              <option value="theme-royal">Elegant Blue</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Full Name / पूरा नाम</label>
+        <input id="b_name" placeholder="e.g., Rahul Sharma" oninput="updatePreview()" />
+
+        <label>DOB & Height / जन्म तिथि और कद</label>
+        <input id="b_dob" placeholder="e.g., 15 Aug 2000 | 5'8&quot;" oninput="updatePreview()" />
+
+        <label>Education / शिक्षा</label>
+        <input id="b_edu" placeholder="e.g., B.Com / B.Tech" oninput="updatePreview()" />
+
+        <label>Occupation / व्यवसाय या नौकरी</label>
+        <input id="b_job" placeholder="e.g., Private Job / Business" oninput="updatePreview()" />
+
+        <label>Father's Name / पिता का नाम</label>
+        <input id="b_father" placeholder="e.g., Shri Rajesh Sharma" oninput="updatePreview()" />
+
+        <label>Mother's Name / माता का नाम</label>
+        <input id="b_mother" placeholder="e.g., Smt. Sunita Sharma" oninput="updatePreview()" />
+
+        <label>Siblings / भाई-बहन</label>
+        <input id="b_siblings" placeholder="e.g., 1 Elder Brother" oninput="updatePreview()" />
+
+        <label>Contact & Address / पता और मोबाइल</label>
+        <textarea id="b_address" placeholder="Mobile Number & Full Address" oninput="updatePreview()"></textarea>
+      </div>
+
+      <!-- JOB RESUME FORM -->
+      <div id="form-res" class="hidden">
+        <div class="smart-box">
+          <label>Smart Auto-Fill (Apna Role Chunein)</label>
+          <select id="rolePreset" onchange="applySmartFill()">
+            <option value="">-- Select Role for Instant Objective & Skills --</option>
+            <option value="fresher">Fresher / College Student</option>
+            <option value="accountant">Accountant / Commerce</option>
+            <option value="editor">Video Editor / Content Creator</option>
+            <option value="dataentry">Data Entry / Office Assistant</option>
+            <option value="sales">Sales & Marketing</option>
+          </select>
+        </div>
+
+        <label>Full Name</label>
+        <input id="r_name" placeholder="e.g., Aman Verma" oninput="updatePreview()" />
+
+        <label>Phone, Email & City</label>
+        <input id="r_contact" placeholder="e.g., +91 9876543210 | aman@email.com | Dehradun" oninput="updatePreview()" />
+
+        <label>Career Objective</label>
+        <textarea id="r_obj" placeholder="Short 2-line goal..." oninput="updatePreview()"></textarea>
+
+        <label>Education</label>
+        <textarea id="r_edu" placeholder="e.g., Class 12 CBSE&#10;B.A. / B.Com" oninput="updatePreview()"></textarea>
+
+        <label>Skills</label>
+        <textarea id="r_skills" placeholder="e.g., MS Excel, Tally, Communication" oninput="updatePreview()"></textarea>
+
+        <label>Experience / Projects</label>
+        <textarea id="r_exp" placeholder="e.g., Fresher or Internship/Freelance details" oninput="updatePreview()"></textarea>
+      </div>
+
+      <button class="btn-download" onclick="downloadPDF()">Download HD PDF (100% Free)</button>
+    </div>
+
+    <div class="preview-label">Live PDF Preview</div>
+
+    <div id="pdf-wrapper">
+      <!-- BIO-DATA PREVIEW -->
+      <div id="preview-bio" class="biodata-box theme-maroon">
+        <div class="ganesh-header accent">|| श्री गणेशाय नमः ||</div>
+        <div class="doc-title accent" id="lbl_title">BIO-DATA</div>
+
+        <div class="top-flex">
+          <table class="info-table">
+            <tr><td id="lbl_name">Name</td><td id="pb_name">: Rahul Sharma</td></tr>
+            <tr><td id="lbl_dob">DOB / Height</td><td id="pb_dob">: 15 Aug 2000 | 5'8"</td></tr>
+            <tr><td id="lbl_edu">Education</td><td id="pb_edu">: B.Com</td></tr>
+            <tr><td id="lbl_job">Occupation</td><td id="pb_job">: Private Job</td></tr>
+          </table>
+          <img id="img_bio" class="profile-pic" alt="Photo" />
+        </div>
+
+        <div class="section-head accent" id="lbl_fam">Family Details</div>
+        <table class="info-table">
+          <tr><td id="lbl_father">Father's Name</td><td id="pb_father">: Shri Rajesh Sharma</td></tr>
+          <tr><td id="lbl_mother">Mother's Name</td><td id="pb_mother">: Smt. Sunita Sharma</td></tr>
+          <tr><td id="lbl_siblings">Siblings</td><td id="pb_siblings">: 1 Elder Brother</td></tr>
+        </table>
+
+        <div class="section-head accent" id="lbl_con">Contact Details</div>
+        <table class="info-table">
+          <tr><td id="lbl_address">Address / Phone</td><td id="pb_address">: Dehradun, Uttarakhand</td></tr>
+        </table>
+      </div>
+
+      <!-- RESUME PREVIEW -->
+      <div id="preview-res" class="resume-box hidden">
+        <div class="resume-header">
+          <div>
+            <h2 class="resume-name" id="pr_name">Aman Verma</h2>
+            <div class="resume-contact" id="pr_contact">+91 9876543210 | aman@email.com | Dehradun</div>
+          </div>
+          <img id="img_res" class="profile-pic" style="border-color:#1d4ed8;" alt="Photo" />
+        </div>
+
+        <div class="resume-sec">Career Objective</div>
+        <p class="resume-text" id="pr_obj">Motivated fresher looking for an opportunity to apply my skills and grow professionally.</p>
+
+        <div class="resume-sec">Education</div>
+        <p class="resume-text" id="pr_edu">Class 12 (CBSE)&#10;Bachelor's Degree (Pursuing)</p>
+
+        <div class="resume-sec">Skills</div>
+        <p class="resume-text" id="pr_skills">MS Office, Communication, Time Management, Basic Computer</p>
+
+        <div class="resume-sec">Experience / Projects</div>
+        <p class="resume-text" id="pr_exp">Fresher — Actively working on practical skill-building projects.</p>
+      </div>
+    </div>
+
+    <!-- Simple SEO & AdSense Friendly Info Section -->
+    <div class="guide-box">
+      <h3>How to Create a Free Bio-Data or Resume PDF?</h3>
+      <p>1. Choose <strong>Shaadi Bio-Data</strong> or <strong>Job Resume</strong> from the top tabs.<br>
+      2. Fill in your details, pick a Hindi/English language or Smart Auto-Fill preset, and optionally upload your photo.<br>
+      3. Check the live preview and click <strong>Download HD PDF</strong>. Everything runs privately inside your browser—no login or payment required.</p>
+    </div>
+  </div>
+
+  <script>
+    let currentMode = 'bio';
+
+    const langData = {
+      en: {
+        title: 'BIO-DATA', name: 'Name', dob: 'DOB / Height', edu: 'Education',
+        job: 'Occupation', fam: 'Family Details', father: "Father's Name",
+        mother: "Mother's Name", siblings: 'Siblings', con: 'Contact Details', address: 'Address / Phone'
+      },
+      hi: {
+        title: 'बायो-डाटा', name: 'नाम', dob: 'जन्म तिथि / कद', edu: 'शिक्षा',
+        job: 'व्यवसाय / नौकरी', fam: 'पारिवारिक विवरण', father: 'पिता का नाम',
+        mother: 'माता का नाम', siblings: 'भाई / बहन', con: 'संपर्क विवरण', address: 'पता और मोबाइल'
+      }
+    };
+
+    const smartPresets = {
+      fresher: {
+        obj: 'Enthusiastic and quick-learning fresher seeking an entry-level role to contribute effectively while building strong professional skills.',
+        skills: 'MS Office (Word, Excel), Basic Computer, Communication, Teamwork, Time Management'
+      },
+      accountant: {
+        obj: 'Detail-oriented Commerce student/graduate skilled in bookkeeping, Tally, and financial reporting, looking to support accurate accounting operations.',
+        skills: 'Tally Prime, MS Excel, Accounting Fundamentals, GST Basics, Data Accuracy'
+      },
+      editor: {
+        obj: 'Creative short-form and long-form video editor focused on high-retention cuts, clean audio, and engaging visuals for YouTube and Instagram creators.',
+        skills: 'Short-Form Video Editing, Color & Sound Sync, Subtitles/Captions, Thumbnail Design, YouTube Workflow'
+      },
+      dataentry: {
+        obj: 'Accurate and dependable candidate with fast typing speed and strong spreadsheet skills, ready to manage records and daily office documentation.',
+        skills: 'Fast Typing, MS Excel & Google Sheets, Data Verification, File Organization, Email Handling'
+      },
+      sales: {
+        obj: 'Target-driven communicator passionate about understanding customer needs, building trust, and consistently achieving monthly sales goals.',
+        skills: 'Customer Communication, Lead Follow-up, Negotiation, Product Presentation, Hindi & English'
+      }
+    };
+
+    function switchMode(mode) {
+      currentMode = mode;
+      document.getElementById('form-bio').classList.toggle('hidden', mode !== 'bio');
+      document.getElementById('preview-bio').classList.toggle('hidden', mode !== 'bio');
+      document.getElementById('form-res').classList.toggle('hidden', mode !== 'res');
+      document.getElementById('preview-res').classList.toggle('hidden', mode !== 'res');
+
+      document.getElementById('btnBio').className = mode === 'bio' ? 'tab-btn active-bio' : 'tab-btn';
+      document.getElementById('btnRes').className = mode === 'res' ? 'tab-btn active-res' : 'tab-btn';
+    }
+
+    function changeBioLang() {
+      const lang = document.getElementById('bioLang').value;
+      const d = langData[lang];
+      Object.keys(d).forEach(key => {
+        document.getElementById('lbl_' + key).innerText = d[key];
+      });
+    }
+
+    function changeTheme() {
+      const theme = document.getElementById('bioTheme').value;
+      document.getElementById('preview-bio').className = 'biodata-box ' + theme;
+    }
+
+    function applySmartFill() {
+      const role = document.getElementById('rolePreset').value;
+      if (!role || !smartPresets[role]) return;
+      document.getElementById('r_obj').value = smartPresets[role].obj;
+      document.getElementById('r_skills').value = smartPresets[role].skills;
+      updatePreview();
+    }
+
+    function loadPhoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        ['img_bio', 'img_res'].forEach(id => {
+          const img = document.getElementById(id);
+          img.src = e.target.result;
+          img.style.display = 'block';
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updatePreview() {
+      ['name', 'dob', 'edu', 'job', 'father', 'mother', 'siblings', 'address'].forEach(id => {
+        const val = document.getElementById('b_' + id).value.trim();
+        if (val) document.getElementById('pb_' + id).innerText = ': ' + val;
+      });
+      ['name', 'contact', 'obj', 'edu', 'skills', 'exp'].forEach(id => {
+        const val = document.getElementById('r_' + id).value.trim();
+        if (val) document.getElementById('pr_' + id).innerText = val;
+      });
+    }
+
+    function downloadPDF() {
+      const targetId = currentMode === 'bio' ? 'preview-bio' : 'preview-res';
+      const element = document.getElementById(targetId);
+      const fileName = currentMode === 'bio' ? 'Shaadi-Bio-Data.pdf' : 'My-Resume.pdf';
+      const opt = {
+        margin: 8,
+        filename: fileName,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+      html2pdf().set(opt).from(element).save();
+    }
+  </script>
+</body>
+</html>
