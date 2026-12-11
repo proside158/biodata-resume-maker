@@ -267,6 +267,15 @@
       2. Fill in your details, pick a Hindi/English language or Smart Auto-Fill preset, and optionally upload your photo.<br>
       3. Check the live preview and click <strong>Download HD PDF</strong>. Everything runs privately inside your browser—no login or payment required.</p>
     </div>
+
+    <!-- Footer Links -->
+    <footer style="text-align:center; margin:24px 0 12px; padding:14px; font-size:13px; color:#4b5563; border-top:1px solid #d1d5db;">
+      <a href="about.html" style="color:#1d4ed8; text-decoration:none; margin:0 8px;">About Us</a> |
+      <a href="contact.html" style="color:#1d4ed8; text-decoration:none; margin:0 8px;">Contact Us</a> |
+      <a href="privacy.html" style="color:#1d4ed8; text-decoration:none; margin:0 8px;">Privacy Policy</a> |
+      <a href="disclaimer.html" style="color:#1d4ed8; text-decoration:none; margin:0 8px;">Disclaimer</a>
+      <p style="margin:8px 0 0; font-size:12px;">© 2026 1-Click Bio-Data & Resume PDF Maker. All rights reserved.</p>
+    </footer>
   </div>
 
   <script>
@@ -365,7 +374,7 @@
       });
     }
 
-        function downloadPDF() {
+    function downloadPDF() {
       const targetId = currentMode === 'bio' ? 'preview-bio' : 'preview-res';
       const element = document.getElementById(targetId);
       const fileName = currentMode === 'bio' ? 'Shaadi-Bio-Data.pdf' : 'My-Resume.pdf';
@@ -384,15 +393,6 @@
         html2pdf().set(opt).from(element).save();
       }, 200);
     }
-  <!-- Footer Links -->
-  <footer style="text-align:center; margin:24px 0 12px; padding:14px; font-size:13px; color:#4b5563; border-top:1px solid #d1d5db;">
-    <a href="about.html" style="color:#1d4ed8; text-decoration:none; margin:0 8px;">About Us</a> |
-    <a href="contact.html" style="color:#1d4ed8; text-decoration:none; margin:0 8px;">Contact Us</a> |
-    <a href="privacy.html" style="color:#1d4ed8; text-decoration:none; margin:0 8px;">Privacy Policy</a> |
-    <a href="disclaimer.html" style="color:#1d4ed8; text-decoration:none; margin:0 8px;">Disclaimer</a>
-    <p style="margin:8px 0 0; font-size:12px;">© 2026 1-Click Bio-Data & Resume PDF Maker. All rights reserved.</p>
-  </footer>
-
   </script>
 </body>
 </html>
